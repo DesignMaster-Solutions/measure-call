@@ -20,7 +20,7 @@ Built inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official
 
 | | exact both sides | parsed but wrong | not parsed |
 |---|---|---|---|
-| before (6d3682f) | 4/20 | 9 | 7 |
+| before (6d3682f) | 4/20 | 7 | 9 |
 | now | **18/20** | 2 | 0 |
 
 Phone transcripts end each answer with a period (`96 by 26.`), and the parser read `26.` as no number: 16 of 20 calls would have stalled or carried a wrong width. Both remaining misses are the recognizer, not the parser: "forty eight and a half" came back as "for the 8 and a half", and "a hundred by forty" as "100 by 4 of these". The read-back says them back as "8 and a half inches" and "4 inches", so the caller hears the wrong number and presses 2 before it can reach a quote. That is the case the read-back exists for.
