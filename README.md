@@ -1,0 +1,41 @@
+# Measure Call
+
+**A countertop shop owner is cutting stone when the phone rings. The homeowner who calls wants a price, hears voicemail, and calls the next shop.** Measure Call answers that call, takes the kitchen measurements by voice, reads them back until the caller confirms, gives a price range from the shop's own price sheet, books the template visit, and texts the owner a job card.
+
+Entry for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/) (Track 1: The Voice AI Agent). Built by Design Master Solutions LLC, a web agency that builds sites for small trade businesses in Massachusetts, including countertop fabricators.
+
+## Status
+
+Scope only. No agent code yet. Work starts inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official rules require.
+
+## Why this is not a generic phone bot
+
+Twilio ConversationRelay handles speech recognition, text-to-speech and turn-taking. What breaks a quoting call is the numbers: "one-twenty by twenty-five and a half" misheard as 125 by 25 is a wrong quote and a lost job. Measure Call adds:
+
+1. **Read-back loop for every dimension.** Each number is repeated in a different form ("10 feet by 2 feet 1 and a half inches") and only enters the estimate after a spoken yes. Barge-in during the read-back corrects one value, not the whole list.
+2. **Square-foot math the caller can follow.** Pieces add up live (island, perimeter runs, backsplash), slab count and seams come from the shop's slab size, and the caller hears the total before the price.
+3. **The shop's price sheet, not a guess.** Price per square foot by material group, edge and cutout add-ons, minimum job size: a JSON file the owner edits. The agent never quotes outside it and says the template visit fixes the final number.
+4. **Hand-off the owner can act on from a job site.** An SMS job card with caller, address, pieces and dimensions, material, range and visit slot. Reply `OK` confirms the slot to the caller by SMS.
+
+## Planned stack
+
+- Twilio phone number + ConversationRelay (WebSocket) for the live call
+- Node.js server: dialog state, read-back, estimate engine (pure functions, unit-tested)
+- An LLM for intent and free-form answers; numbers and prices are computed in code, never by the model
+- Twilio Messaging for the job card
+
+## How we will measure it
+
+- **Dimension capture:** a fixed set of spoken measurement phrasings (fractions, feet-and-inches, "and a half", corrections mid-sentence) run through the live call path; we publish how many reach the estimate correct on the first try and after read-back.
+- **Estimate engine:** unit tests against hand-worked quotes from a real price sheet.
+- **Latency:** time from end of caller speech to first agent audio, measured on real calls.
+
+Only numbers we measure go in the submission.
+
+## Judges can call
+
+A public phone number will be listed here and on Devpost once the agent is live.
+
+## License
+
+MIT
