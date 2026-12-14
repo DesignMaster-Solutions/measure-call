@@ -5,7 +5,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "bench": "zsh bench/spoken.sh && FLOOR=18 node bench/score.mjs"
   },
   "dependencies": {
     "ws": "^8.23.2"

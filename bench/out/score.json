@@ -1,0 +1,246 @@
+{
+  "exact": 18,
+  "total": 20,
+  "rows": [
+    {
+      "i": 0,
+      "voice": "Samantha",
+      "said": "one twenty by twenty five and a half",
+      "heard": "120 by 25 and a half.",
+      "got": {
+        "length": 120,
+        "width": 25.5
+      },
+      "outcome": "exact",
+      "readBack": "10 feet by 2 feet 1 and a half inches"
+    },
+    {
+      "i": 1,
+      "voice": "Fred",
+      "said": "ten feet by two feet one and a half inches",
+      "heard": "10 feet by 2 feet 1 1/2 inches.",
+      "got": {
+        "length": 120,
+        "width": 25.5
+      },
+      "outcome": "exact",
+      "readBack": "10 feet by 2 feet 1 and a half inches"
+    },
+    {
+      "i": 2,
+      "voice": "Samantha",
+      "said": "ninety six by twenty six",
+      "heard": "96 by 26.",
+      "got": {
+        "length": 96,
+        "width": 26
+      },
+      "outcome": "exact",
+      "readBack": "8 feet by 2 feet 2 inches"
+    },
+    {
+      "i": 3,
+      "voice": "Fred",
+      "said": "seventy two and a quarter by thirty six",
+      "heard": "72 and a quarter by 36.",
+      "got": {
+        "length": 72.25,
+        "width": 36
+      },
+      "outcome": "exact",
+      "readBack": "6 feet and a quarter of an inch by 3 feet"
+    },
+    {
+      "i": 4,
+      "voice": "Samantha",
+      "said": "eight feet by forty two inches",
+      "heard": "8 feet by 42 inches.",
+      "got": {
+        "length": 96,
+        "width": 42
+      },
+      "outcome": "exact",
+      "readBack": "8 feet by 3 feet 6 inches"
+    },
+    {
+      "i": 5,
+      "voice": "Fred",
+      "said": "a hundred and twelve by twenty five and three quarters",
+      "heard": "112 by 25 and three quarters.",
+      "got": {
+        "length": 112,
+        "width": 25.75
+      },
+      "outcome": "exact",
+      "readBack": "9 feet 4 inches by 2 feet 1 and three quarters inches"
+    },
+    {
+      "i": 6,
+      "voice": "Samantha",
+      "said": "sixty by twenty two",
+      "heard": "60 by 22.",
+      "got": {
+        "length": 60,
+        "width": 22
+      },
+      "outcome": "exact",
+      "readBack": "5 feet by 1 foot 10 inches"
+    },
+    {
+      "i": 7,
+      "voice": "Fred",
+      "said": "forty eight and a half by twenty five",
+      "heard": "for the 8 and a half by 25.",
+      "got": {
+        "length": 8.5,
+        "width": 25
+      },
+      "outcome": "wrong, caught by read-back",
+      "readBack": "8 and a half inches by 2 feet 1 inch"
+    },
+    {
+      "i": 8,
+      "voice": "Samantha",
+      "said": "nine feet six inches by three feet",
+      "heard": "9 feet 6 inches by 3 feet.",
+      "got": {
+        "length": 114,
+        "width": 36
+      },
+      "outcome": "exact",
+      "readBack": "9 feet 6 inches by 3 feet"
+    },
+    {
+      "i": 9,
+      "voice": "Fred",
+      "said": "thirty by four",
+      "heard": "30 by 4.",
+      "got": {
+        "length": 30,
+        "width": 4
+      },
+      "outcome": "exact",
+      "readBack": "2 feet 6 inches by 4 inches"
+    },
+    {
+      "i": 10,
+      "voice": "Samantha",
+      "said": "one forty four by twenty five and a half",
+      "heard": "144 by 25 and a half.",
+      "got": {
+        "length": 144,
+        "width": 25.5
+      },
+      "outcome": "exact",
+      "readBack": "12 feet by 2 feet 1 and a half inches"
+    },
+    {
+      "i": 11,
+      "voice": "Fred",
+      "said": "eighty four by twenty five, no I mean twenty six",
+      "heard": "84 by 25. No I mean 26.",
+      "got": {
+        "length": 84,
+        "width": 26
+      },
+      "outcome": "exact",
+      "readBack": "7 feet by 2 feet 2 inches"
+    },
+    {
+      "i": 12,
+      "voice": "Samantha",
+      "said": "fifty four and five eighths by twenty five",
+      "heard": "54 and 5/8 by 25.",
+      "got": {
+        "length": 54.625,
+        "width": 25
+      },
+      "outcome": "exact",
+      "readBack": "4 feet 6 and 5/8 inches by 2 feet 1 inch"
+    },
+    {
+      "i": 13,
+      "voice": "Fred",
+      "said": "twelve feet by twenty five inches",
+      "heard": "12 feet by 25 inches.",
+      "got": {
+        "length": 144,
+        "width": 25
+      },
+      "outcome": "exact",
+      "readBack": "12 feet by 2 feet 1 inch"
+    },
+    {
+      "i": 14,
+      "voice": "Samantha",
+      "said": "one oh eight by thirty eight",
+      "heard": "108 by 38.",
+      "got": {
+        "length": 108,
+        "width": 38
+      },
+      "outcome": "exact",
+      "readBack": "9 feet by 3 feet 2 inches"
+    },
+    {
+      "i": 15,
+      "voice": "Fred",
+      "said": "seventy eight by twenty five and a half",
+      "heard": "78 by 25 and a half.",
+      "got": {
+        "length": 78,
+        "width": 25.5
+      },
+      "outcome": "exact",
+      "readBack": "6 feet 6 inches by 2 feet 1 and a half inches"
+    },
+    {
+      "i": 16,
+      "voice": "Samantha",
+      "said": "six feet by eighteen inches",
+      "heard": "6 feet by 18 inches.",
+      "got": {
+        "length": 72,
+        "width": 18
+      },
+      "outcome": "exact",
+      "readBack": "6 feet by 1 foot 6 inches"
+    },
+    {
+      "i": 17,
+      "voice": "Fred",
+      "said": "a hundred by forty",
+      "heard": "100 by 4 of these.",
+      "got": {
+        "length": 100,
+        "width": 4
+      },
+      "outcome": "wrong, caught by read-back",
+      "readBack": "8 feet 4 inches by 4 inches"
+    },
+    {
+      "i": 18,
+      "voice": "Samantha",
+      "said": "thirty six and a half by twenty two and a quarter",
+      "heard": "36 and a half by 22 and a quarter.",
+      "got": {
+        "length": 36.5,
+        "width": 22.25
+      },
+      "outcome": "exact",
+      "readBack": "3 feet and a half of an inch by 1 foot 10 and a quarter inches"
+    },
+    {
+      "i": 19,
+      "voice": "Fred",
+      "said": "fourteen feet by two feet",
+      "heard": "14 feet by 2 feet.",
+      "got": {
+        "length": 168,
+        "width": 24
+      },
+      "outcome": "exact",
+      "readBack": "14 feet by 2 feet"
+    }
+  ]
+}

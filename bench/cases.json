@@ -1,0 +1,22 @@
+[
+  {"say": "one twenty by twenty five and a half", "length": 120, "width": 25.5},
+  {"say": "ten feet by two feet one and a half inches", "length": 120, "width": 25.5},
+  {"say": "ninety six by twenty six", "length": 96, "width": 26},
+  {"say": "seventy two and a quarter by thirty six", "length": 72.25, "width": 36},
+  {"say": "eight feet by forty two inches", "length": 96, "width": 42},
+  {"say": "a hundred and twelve by twenty five and three quarters", "length": 112, "width": 25.75},
+  {"say": "sixty by twenty two", "length": 60, "width": 22},
+  {"say": "forty eight and a half by twenty five", "length": 48.5, "width": 25},
+  {"say": "nine feet six inches by three feet", "length": 114, "width": 36},
+  {"say": "thirty by four", "length": 30, "width": 4},
+  {"say": "one forty four by twenty five and a half", "length": 144, "width": 25.5},
+  {"say": "eighty four by twenty five, no I mean twenty six", "length": 84, "width": 26},
+  {"say": "fifty four and five eighths by twenty five", "length": 54.625, "width": 25},
+  {"say": "twelve feet by twenty five inches", "length": 144, "width": 25},
+  {"say": "one oh eight by thirty eight", "length": 108, "width": 38},
+  {"say": "seventy eight by twenty five and a half", "length": 78, "width": 25.5},
+  {"say": "six feet by eighteen inches", "length": 72, "width": 18},
+  {"say": "a hundred by forty", "length": 100, "width": 40},
+  {"say": "thirty six and a half by twenty two and a quarter", "length": 36.5, "width": 22.25},
+  {"say": "fourteen feet by two feet", "length": 168, "width": 24}
+]

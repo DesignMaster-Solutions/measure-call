@@ -55,3 +55,15 @@ test('readBack says the number in feet and inches, a different form from the cal
   assert.equal(readBack(8), '8 inches');
   assert.equal(readBack(100.25), '8 feet 4 and a quarter inches');
 });
+
+test('phone-call transcripts end with a period and still parse (bench/spoken.sh)', () => {
+  assert.deepEqual(parseDimensions('96 by 26.'), { length: 96, width: 26 });
+  assert.deepEqual(parseDimensions('120 by 25 and a half.'), { length: 120, width: 25.5 });
+  assert.deepEqual(parseDimensions('14 feet by 2 feet.'), { length: 168, width: 24 });
+  assert.deepEqual(parseDimensions('84 by 25. No I mean 26.'), { length: 84, width: 26 });
+  assert.deepEqual(parseDimensions('72.5 by 36.'), { length: 72.5, width: 36 });
+});
+
+test('"one oh eight" is 108, the way shops read three-digit lengths', () => {
+  assert.deepEqual(parseDimensions('one oh eight by thirty eight'), { length: 108, width: 38 });
+});

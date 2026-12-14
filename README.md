@@ -10,9 +10,22 @@ Built inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official
 
 - Done: the number side, in plain Node. `src/dimensions.js` turns a transcribed tape-measure reading into inches ("one twenty by twenty five and a half", "2 feet 1 and a half inches", "no I mean" corrections) and says it back in a different form for the read-back. `src/estimate.js` prices the pieces from the shop sheet in cents, with minimum job, edge per linear foot, cutouts, slab count and a rounded range, and refuses anything not on the sheet.
 - Done: the call. `src/dialog.js` runs the call as a state machine (measurement, read-back, yes/no or correction, next piece, material from the sheet, each cutout, quote) and no number reaches the estimate without a spoken yes. `src/server.js` answers `POST /twiml` with `<ConversationRelay>` and speaks its WebSocket protocol on `/relay` (setup, prompt, interrupt in; text and end with the job card as `handoffData` out). The call listens with Deepgram `nova-2-phonecall`, the phone-call model, and sends keypad presses (`dtmfDetection`), so a caller next to a running saw can confirm each read-back with 1 or 2; `test/relay.test.js` drives that over a real WebSocket.
-- Tests: `npm test` runs 31 cases, including two quotes worked by hand and a full kitchen call driven over a real WebSocket with the ConversationRelay message shapes.
+- Tests: `npm test` runs 34 cases, including two quotes worked by hand and a full kitchen call driven over a real WebSocket with the ConversationRelay message shapes.
 - Done: the line. A Twilio account and a Massachusetts number (+1 351-529-8621) exist for the agent. The account is still a trial, so it only talks to verified numbers and ConversationRelay needs the upgrade and onboarding; judges can call once that is done.
 - Next: point the number at `/twiml` for the first live call and measure the latency per turn, then the SMS job card to the owner.
+
+## Measured: what the phone line hears
+
+`npm run bench` speaks 20 countertop dimensions (two US voices, macOS TTS), squeezes each into the phone band (8 kHz mono, 300-3400 Hz, mu-law), transcribes it with local Whisper and runs the result through the parser. Cases are in `bench/cases.json`, every transcript and outcome in `bench/out/score.json`.
+
+| | exact both sides | parsed but wrong | not parsed |
+|---|---|---|---|
+| before (6d3682f) | 4/20 | 9 | 7 |
+| now | **18/20** | 2 | 0 |
+
+Phone transcripts end each answer with a period (`96 by 26.`), and the parser read `26.` as no number: 16 of 20 calls would have stalled or carried a wrong width. Both remaining misses are the recognizer, not the parser: "forty eight and a half" came back as "for the 8 and a half", and "a hundred by forty" as "100 by 4 of these". The read-back says them back as "8 and a half inches" and "4 inches", so the caller hears the wrong number and presses 2 before it can reach a quote. That is the case the read-back exists for.
+
+Limits: synthetic voices and Whisper stand in for a real caller and Deepgram `nova-2-phonecall`; the same bench runs on recorded call audio once the line is live.
 
 ## Run it
 

@@ -17,6 +17,7 @@ function tokens(text) {
     .replace(/(['"])/g, ' $1 ')
     .replace(/(\d)([a-z])/g, '$1 $2')
     .replace(/[,;?!]/g, ' ')
+    .replace(/\.(?!\d)/g, ' ') // phone STT ends each answer with a period
     .replace(/(?<=[a-z])-(?=[a-z])/g, ' ')
     .split(/\s+/).filter(Boolean);
 }
@@ -54,6 +55,10 @@ function numberOf(toks) {
   // "one twenty" = 120: a single digit read before a two-digit group.
   if (groups.length === 2 && groups[0] < 10 && groups[1] >= 10 && groups[1] < 100) {
     return groups[0] * 100 + groups[1] + frac;
+  }
+  // "one oh eight" = 108: three single digits read one by one.
+  if (groups.length === 3 && groups.every((g) => Number.isInteger(g) && g < 10)) {
+    return groups[0] * 100 + groups[1] * 10 + groups[2] + frac;
   }
   return null;
 }
