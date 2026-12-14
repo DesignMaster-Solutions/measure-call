@@ -11,7 +11,8 @@ Built inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official
 - Done: the number side, in plain Node. `src/dimensions.js` turns a transcribed tape-measure reading into inches ("one twenty by twenty five and a half", "2 feet 1 and a half inches", "no I mean" corrections) and says it back in a different form for the read-back. `src/estimate.js` prices the pieces from the shop sheet in cents, with minimum job, edge per linear foot, cutouts, slab count and a rounded range, and refuses anything not on the sheet.
 - Done: the call. `src/dialog.js` runs the call as a state machine (measurement, read-back, yes/no or correction, next piece, material from the sheet, each cutout, quote) and no number reaches the estimate without a spoken yes. `src/server.js` answers `POST /twiml` with `<ConversationRelay>` and speaks its WebSocket protocol on `/relay` (setup, prompt, interrupt in; text and end with the job card as `handoffData` out).
 - Tests: `npm test` runs 31 cases, including two quotes worked by hand and a full kitchen call driven over a real WebSocket with the ConversationRelay message shapes.
-- Next: Twilio number pointed at `/twiml` for a live call, then the SMS job card to the owner.
+- Done: the line. A Twilio account and a Massachusetts number (+1 351-529-8621) exist for the agent. The account is still a trial, so it only talks to verified numbers and ConversationRelay needs the upgrade and onboarding; judges can call once that is done.
+- Next: point the number at `/twiml` for the first live call and measure the latency per turn, then the SMS job card to the owner.
 
 ## Run it
 
