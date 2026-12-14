@@ -1,0 +1,9 @@
+{
+  "_note": "Example sheet. Each shop replaces these numbers with its own; the agent never quotes outside this file.",
+  "slab": { "length_in": 126, "width_in": 63, "usable": 0.85 },
+  "materials": { "group 1 quartz": 65, "group 2 granite": 80 },
+  "edges": { "eased": 0, "bullnose": 18 },
+  "cutouts": { "undermount sink": 250, "cooktop": 150 },
+  "minimum_job": 1500,
+  "range_pct": 10
+}

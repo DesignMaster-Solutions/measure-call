@@ -4,5 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "scripts": { "test": "node --test test/" }
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  }
 }
