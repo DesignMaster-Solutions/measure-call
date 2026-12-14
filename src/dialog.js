@@ -8,7 +8,7 @@ const NO = /\b(no|nope|nah|wrong|not)\b/i;
 const DIGITS = { one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9' };
 const words = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean)
   .map((w) => DIGITS[w] ?? w);
-const money = (n) => `$${n.toLocaleString('en-US')}`;
+export const money = (n) => `$${n.toLocaleString('en-US')}`;
 const ASK_DIMS = 'Give me the length by the depth in inches, like one twenty by twenty five and a half.';
 
 export function createDialog(sheet) {

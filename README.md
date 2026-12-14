@@ -10,9 +10,10 @@ Built inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official
 
 - Done: the number side, in plain Node. `src/dimensions.js` turns a transcribed tape-measure reading into inches ("one twenty by twenty five and a half", "2 feet 1 and a half inches", "no I mean" corrections) and says it back in a different form for the read-back. `src/estimate.js` prices the pieces from the shop sheet in cents, with minimum job, edge per linear foot, cutouts, slab count and a rounded range, and refuses anything not on the sheet.
 - Done: the call. `src/dialog.js` runs the call as a state machine (measurement, read-back, yes/no or correction, next piece, material from the sheet, each cutout, quote) and no number reaches the estimate without a spoken yes. `src/server.js` answers `POST /twiml` with `<ConversationRelay>` and speaks its WebSocket protocol on `/relay` (setup, prompt, interrupt in; text and end with the job card as `handoffData` out). The call listens with Deepgram `nova-2-phonecall`, the phone-call model, and sends keypad presses (`dtmfDetection`), so a caller next to a running saw can confirm each read-back with 1 or 2; `test/relay.test.js` drives that over a real WebSocket.
-- Tests: `npm test` runs 34 cases, including two quotes worked by hand and a full kitchen call driven over a real WebSocket with the ConversationRelay message shapes.
+- Tests: `npm test` runs 39 cases, including two quotes worked by hand and a full kitchen call driven over a real WebSocket with the ConversationRelay message shapes.
 - Done: the line. A Twilio account and a Massachusetts number (+1 351-529-8621) exist for the agent. The account is still a trial, so it only talks to verified numbers and ConversationRelay needs the upgrade and onboarding; judges can call once that is done.
-- Next: point the number at `/twiml` for the first live call and measure the latency per turn, then the SMS job card to the owner.
+- Done: the hand-off. When the call ends, `src/sms.js` texts the owner the job card (caller number, pieces, material, cutouts, square feet, range). The owner answers from the job site with `OK Tue 9am`, and the caller gets the visit and the estimate by SMS. `POST /sms` only acts on requests that carry a valid `X-Twilio-Signature` (checked against the worked example in Twilio's security docs) and only on texts from the owner's number. Set `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_NUMBER` and `OWNER_PHONE`, and point the number's messaging webhook at `https://<PUBLIC_HOST>/sms`.
+- Next: point the number at `/twiml` for the first live call and measure the latency per turn.
 
 ## Measured: what the phone line hears
 
@@ -50,7 +51,7 @@ Twilio ConversationRelay handles speech recognition, text-to-speech and turn-tak
 - Twilio phone number + ConversationRelay (WebSocket) for the live call
 - Node.js server: dialog state, read-back, estimate engine (pure functions, unit-tested)
 - An LLM for intent and free-form answers; numbers and prices are computed in code, never by the model
-- Twilio Messaging for the job card
+- Twilio Messaging for the job card and the owner's OK (signed webhook)
 
 ## How we will measure it
 
