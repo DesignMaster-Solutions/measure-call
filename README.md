@@ -6,7 +6,10 @@ Entry for the [Twilio Voice AI Hackathon](https://twilio.devpost.com/) (Track 1:
 
 ## Status
 
-Scope only. No agent code yet. Work starts inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official rules require.
+Built inside the Submission Period (Dec 1, 2026 - Jan 25, 2027), as the official rules require.
+
+- Done: the number side, in plain Node with no dependencies. `src/dimensions.js` turns a transcribed tape-measure reading into inches ("one twenty by twenty five and a half", "2 feet 1 and a half inches", "no I mean" corrections) and says it back in a different form for the read-back. `src/estimate.js` prices the pieces from the shop sheet in cents, with minimum job, edge per linear foot, cutouts, slab count and a rounded range, and refuses anything not on the sheet. `npm test` runs 26 cases, including two quotes worked by hand.
+- Next: Twilio number + ConversationRelay WebSocket on the live call, then the SMS job card.
 
 ## Why this is not a generic phone bot
 
