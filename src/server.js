@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { WebSocketServer } from 'ws';
 import { createDialog } from './dialog.js';
 
+const KEYS = { 1: 'yes', 2: 'no' }; // keypad answers to the yes/no questions
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export function startServer({ port = 8080, sheet, publicHost, onJob = () => {} }) {
@@ -13,7 +14,9 @@ export function startServer({ port = 8080, sheet, publicHost, onJob = () => {} }
     if (req.method === 'POST' && req.url.split('?')[0] === '/twiml') {
       res.writeHead(200, { 'Content-Type': 'text/xml' });
       res.end('<?xml version="1.0" encoding="UTF-8"?><Response><Connect>'
-        + `<ConversationRelay url="wss://${xml(publicHost)}/relay" welcomeGreeting="${xml(greeting)}" />`
+        + `<ConversationRelay url="wss://${xml(publicHost)}/relay" welcomeGreeting="${xml(greeting)}"`
+        // Phone-call STT hears spoken digits better; dtmf lets a loud shop answer the read-back on the keypad.
+        + ' transcriptionProvider="Deepgram" speechModel="nova-2-phonecall" dtmfDetection="true" />'
         + '</Connect></Response>');
       return;
     }
@@ -29,8 +32,10 @@ export function startServer({ port = 8080, sheet, publicHost, onJob = () => {} }
       try { msg = JSON.parse(raw); } catch { return; }
       if (msg.type === 'setup') call = { callSid: msg.callSid, from: msg.from };
       // interrupt: Twilio already stopped the audio; the caller's words arrive in the next prompt.
-      if (msg.type !== 'prompt' || msg.last === false || !msg.voicePrompt) return;
-      ws.send(JSON.stringify({ type: 'text', token: dialog.reply(msg.voicePrompt).text, last: true }));
+      let said = msg.type === 'prompt' && msg.last !== false ? msg.voicePrompt : null;
+      if (msg.type === 'dtmf') said = KEYS[msg.digit] ?? null;
+      if (!said) return;
+      ws.send(JSON.stringify({ type: 'text', token: dialog.reply(said).text, last: true }));
       if (dialog.done) {
         const job = { ...call, ...dialog.jobCard() };
         onJob(job);

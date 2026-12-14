@@ -24,7 +24,7 @@ export function createDialog(sheet) {
   const confirmDims = (dims) => {
     pending = dims;
     state = 'confirm';
-    return `I have ${readBack(dims.length)} by ${readBack(dims.width)}. Is that right?`;
+    return `I have ${readBack(dims.length)} by ${readBack(dims.width)}. Is that right? Say yes or no, or press 1 for yes, 2 for no.`;
   };
   const askCutout = () => {
     if (cutoutIdx >= cutoutNames.length) return finish();

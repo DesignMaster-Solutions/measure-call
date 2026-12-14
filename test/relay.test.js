@@ -91,3 +91,50 @@ test('server speaks ConversationRelay over a real WebSocket', async () => {
     await srv.close();
   }
 });
+
+// A shop floor is loud: the read-back must also take the keypad, and the
+// recognizer must be the phone-call model that hears digits well.
+test('keypad 1/2 answers the read-back and other keys are ignored', async () => {
+  const srv = await startServer({ port: 0, sheet, publicHost: 'example.test' });
+  try {
+    const twiml = await (await fetch(`http://127.0.0.1:${srv.port}/twiml`, { method: 'POST' })).text();
+    assert.match(twiml, /transcriptionProvider="Deepgram"/);
+    assert.match(twiml, /speechModel="nova-2-phonecall"/);
+    assert.match(twiml, /dtmfDetection="true" \/><\/Connect><\/Response>$/);
+
+    const ws = new WebSocket(`ws://127.0.0.1:${srv.port}/relay`);
+    const inbox = [];
+    let wake = () => {};
+    ws.onmessage = (e) => { inbox.push(JSON.parse(e.data)); wake(); };
+    await new Promise((r) => { ws.onopen = r; });
+    const next = async () => {
+      while (!inbox.length) await new Promise((r) => { wake = r; });
+      return inbox.shift();
+    };
+    const say = (voicePrompt) => ws.send(JSON.stringify({ type: 'prompt', voicePrompt, lang: 'en-US', last: true }));
+    const press = (digit) => ws.send(JSON.stringify({ type: 'dtmf', digit }));
+    ws.send(JSON.stringify({ type: 'setup', callSid: 'CA01', from: '+15085550101', customParameters: {} }));
+
+    say('one twenty five by twenty five');
+    assert.match((await next()).token, /press 1 for yes/i);
+    press('2'); // wrong number: keypad "no" keeps it out
+    assert.match((await next()).token, /again/i);
+    say('one twenty by twenty five and a half');
+    await next();
+    press('9'); // not an answer: ignored, no reply
+    press('1');
+    assert.match((await next()).token, /another piece/i);
+    press('2');
+    assert.match((await next()).token, /material/i);
+    say('group one quartz');
+    await next();
+    press('1');
+    const quote = await next();
+    assert.match(quote.token, /square feet/);
+    const card = JSON.parse((await next()).handoffData);
+    assert.deepEqual(card.pieces.map((p) => [p.length, p.width]), [[120, 25.5]]);
+    ws.close();
+  } finally {
+    await srv.close();
+  }
+});
