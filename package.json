@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "test": "node --test test/",
+    "demo": "node demo/call.mjs",
     "bench": "zsh bench/spoken.sh && FLOOR=18 node bench/score.mjs"
   },
   "dependencies": {
